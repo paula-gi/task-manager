@@ -1,18 +1,31 @@
-import TaskItem from "./TaskItem";
-
-export default function TaskList({ tasks, toggleTask, deleteTask }) {
-  if (!tasks.length) return <p>No tasks yet.</p>;
-
+function TaskList({ tasks, toggleTask, deleteTask }) {
   return (
-    <ul>
+    <ul className="space-y-3">
       {tasks.map((task) => (
-        <TaskItem
+        <li
           key={task.id}
-          task={task}
-          toggleTask={toggleTask}
-          deleteTask={deleteTask}
-        />
+          className="flex items-center justify-between bg-gray-100 p-3 rounded-lg"
+        >
+          <span
+            onClick={() => toggleTask(task.id)}
+            className={`cursor-pointer flex-1 ${
+              task.completed ? "line-through text-gray-400" : ""
+            }`}
+          >
+            {task.text}
+          </span>
+
+          <button
+            onClick={() => deleteTask(task.id)}
+            className="ml-3 text-red-500 hover:text-red-700"
+          >
+            ✕
+          </button>
+        </li>
       ))}
     </ul>
   );
 }
+
+export default TaskList;
+
