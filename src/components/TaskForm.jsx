@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function TaskForm({ addTask }) {
+function TaskForm({ addTask }) {
   const [text, setText] = useState("");
 
   const handleSubmit = (e) => {
@@ -11,13 +11,24 @@ export default function TaskForm({ addTask }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="flex gap-2 mb-6">
       <input
+        type="text"
+        placeholder="Add a task..."
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="New task..."
+        className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
-      <button>Add</button>
+
+      <button
+        type="submit"
+        className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
+      >
+        Add
+      </button>
     </form>
   );
 }
+
+export default TaskForm;
+
