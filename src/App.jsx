@@ -11,7 +11,7 @@ function App() {
     setTasks([...tasks, { 
       id: Date.now(),
       text,
-      status: "pendiente", // pendiente | enproceso | completado
+      status: "pending", // pendiente | enproceso | completado
     },
   ]);
   };
@@ -39,22 +39,40 @@ function App() {
   };
 
 return (
-  <div className="min-h-screen bg-gray-100 py-10">
-    <div className="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6">
-      <h1 className="text-3xl font-bold text-center mt-8">
-  Task Manager
-</h1>
+  <div className="min-h-screen bg-gray-100 dark:bg-gray-900 py-10">
+  <div className="max-w-6xl mx-auto px-4">
 
+    <h1 className="text-3xl font-bold text-center mb-8 dark:text-white">
+      Task Manager
+    </h1>
 
-      <TaskForm addTask={addTask} />
+    <TaskForm addTask={addTask} />
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+      <TaskList
+        title="Pending"
+        tasks={tasks.filter(t => t.status === "pending")}
+        moveTask={moveTask}
+        next="inprogress"
+      />
 
       <TaskList
-        tasks={tasks}
-        toggleTask={toggleTask}
-        deleteTask={deleteTask}
+        title="In Progress"
+        tasks={tasks.filter(t => t.status === "inprogress")}
+        moveTask={moveTask}
+        next="completed"
+      />
+
+      <TaskList
+        title="Completed"
+        tasks={tasks.filter(t => t.status === "completed")}
+        moveTask={moveTask}
       />
     </div>
+
   </div>
+</div>
+
 );
 
 }
