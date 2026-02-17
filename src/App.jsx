@@ -16,6 +16,14 @@ function App() {
   ]);
   };
 
+  const moveTask = (id, newStatus) => {
+  setTasks(
+    tasks.map(task =>
+      task.id === id ? { ...task, status: newStatus } : task
+    )
+  );
+};
+
   // Función para marcar como completada
   const toggleTask = (id) => {
     setTasks(
