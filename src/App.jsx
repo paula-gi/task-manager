@@ -8,7 +8,12 @@ function App() {
 
   // Función para añadir tarea
   const addTask = (text) => {
-    setTasks([...tasks, { id: Date.now(), text, completed: false }]);
+    setTasks([...tasks, { 
+      id: Date.now(),
+      text,
+      status: "pendiente", // pendiente | enproceso | completado
+    },
+  ]);
   };
 
   // Función para marcar como completada
