@@ -12,11 +12,17 @@ function TaskList({ title, tasks, moveTask, next }) {
           {tasks.map((task) => (
             <li
               key={task.id}
-              className="flex items-center justify-between bg-gray-100 dark:bg-gray-700 p-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-all duration-200"
+              className={`flex items-center justify-between p-3 rounded-lg border
+              ${task.status === "pending" ? "bg-red-200 border-red-400" : ""}
+              ${task.status === "inprogress" ? "bg-yellow-200 border-yellow-400" : ""}
+              ${task.status === "completed" ? "bg-green-200 border-green-400" : ""}
+            `}
             >
               <span
                 className={`flex-1 cursor-pointer ${
-                  task.completed ? "line-through text-gray-400" : "text-gray-900 dark:text-white"
+                 task.status === "completed"
+                  ? "line-through text-green-700"
+                : "text-gray-900 dark:text-white"
                 }`}
               >
                 {task.text}
@@ -26,7 +32,8 @@ function TaskList({ title, tasks, moveTask, next }) {
                 {next && (
                   <button
                     onClick={() => moveTask(task.id, next)}
-                    className="px-2 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
+                    className="px-2 py-1 bg-gray-300 dark:bg-gray-700 text-black dark:text-white rounded hover:bg-gray-400 transition"
+
                   >
                     →
                   </button>
