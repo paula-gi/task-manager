@@ -1,3 +1,4 @@
+
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
 import useLocalStorage from "./hooks/useLocalStorage";
@@ -54,6 +55,7 @@ return (
         tasks={tasks.filter(t => t.status === "pending")}
         moveTask={moveTask}
         next="inprogress"
+        deleteTask={deleteTask}
       />
 
       <TaskList
@@ -61,12 +63,14 @@ return (
         tasks={tasks.filter(t => t.status === "inprogress")}
         moveTask={moveTask}
         next="completed"
+        deleteTask={deleteTask}
       />
 
       <TaskList
         title="Completed"
         tasks={tasks.filter(t => t.status === "completed")}
         moveTask={moveTask}
+        deleteTask={deleteTask}
       />
     </div>
 

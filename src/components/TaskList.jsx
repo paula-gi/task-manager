@@ -1,4 +1,7 @@
-function TaskList({ title, tasks, moveTask, next }) {
+import { useState } from "react";
+
+function TaskList({ title, tasks, moveTask, next, deleteTask }) {
+  const [taskToDelete, setTaskToDelete] = useState(null);
   return (
     <div className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow transition">
       <h2 className="font-bold mb-4 dark:text-white">{title}</h2>
@@ -19,10 +22,11 @@ function TaskList({ title, tasks, moveTask, next }) {
             `}
             >
               <span
+                  onClick={() => setTaskToDelete(task.id)}
                 className={`flex-1 cursor-pointer ${
-                 task.status === "completed"
-                  ? "line-through text-green-700"
-                : "text-gray-900 dark:text-white"
+                  task.status === "completed"
+                    ? "line-through text-green-700"
+                    : "text-gray-900 dark:text-white"
                 }`}
               >
                 {task.text}
@@ -43,6 +47,34 @@ function TaskList({ title, tasks, moveTask, next }) {
           ))}
         </ul>
       )}
+      {taskToDelete && (
+  <div className="fixed inset-0 flex items-center justify-center bg-transparent">
+    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg w-80">
+      <p className="mb-4 text-gray-800 dark:text-white">
+        Are you sure you want to delete this task?
+      </p>
+
+      <div className="flex justify-end space-x-3">
+        <button
+          onClick={() => setTaskToDelete(null)}
+          className="px-3 py-1 bg-gray-300 rounded hover:bg-gray-400"
+        >
+          Cancel
+        </button>
+
+        <button
+          onClick={() => {
+            deleteTask(taskToDelete);
+            setTaskToDelete(null);
+          }}
+          className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+)}
     </div>
   );
 }
