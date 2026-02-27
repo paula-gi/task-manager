@@ -1,84 +1,42 @@
-
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
-import useLocalStorage from "./hooks/useLocalStorage";
+import { useTasks } from "./context/TaskContext";
 
 function App() {
-  // Estado persistente con localStorage
-  const [tasks, setTasks] = useLocalStorage("tasks", []);
+  const { tasks } = useTasks();
 
-  // Función para añadir tarea
-  const addTask = (text) => {
-    setTasks([...tasks, { 
-      id: Date.now(),
-      text,
-      status: "pending", // pendiente | enproceso | completado
-    },
-  ]);
-  };
+  return (
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 py-10">
+      <div className="max-w-6xl mx-auto px-4">
 
-  const moveTask = (id, newStatus) => {
-  setTasks(
-    tasks.map(task =>
-      task.id === id ? { ...task, status: newStatus } : task
-    )
-  );
-};
+        <h1 className="text-3xl font-bold text-center mb-8 dark:text-white">
+          Task Manager
+        </h1>
 
-  // Función para marcar como completada
-  const toggleTask = (id) => {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
-    );
-  };
+        <TaskForm />
 
-  // Función para eliminar tarea
-  const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id));
-  };
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <TaskList
+            title="Pending"
+            tasks={tasks.filter(t => t.status === "pending")}
+            next="inprogress"
+          />
 
-return (
-  <div className="min-h-screen bg-gray-100 dark:bg-gray-900 py-10">
-  <div className="max-w-6xl mx-auto px-4">
+          <TaskList
+            title="In Progress"
+            tasks={tasks.filter(t => t.status === "inprogress")}
+            next="completed"
+          />
 
-    <h1 className="text-3xl font-bold text-center mb-8 dark:text-white">
-      Task Manager
-    </h1>
+          <TaskList
+            title="Completed"
+            tasks={tasks.filter(t => t.status === "completed")}
+          />
+        </div>
 
-    <TaskForm addTask={addTask} />
-
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-      <TaskList
-        title="Pending"
-        tasks={tasks.filter(t => t.status === "pending")}
-        moveTask={moveTask}
-        next="inprogress"
-        deleteTask={deleteTask}
-      />
-
-      <TaskList
-        title="In Progress"
-        tasks={tasks.filter(t => t.status === "inprogress")}
-        moveTask={moveTask}
-        next="completed"
-        deleteTask={deleteTask}
-      />
-
-      <TaskList
-        title="Completed"
-        tasks={tasks.filter(t => t.status === "completed")}
-        moveTask={moveTask}
-        deleteTask={deleteTask}
-      />
+      </div>
     </div>
-
-  </div>
-</div>
-
-);
-
+  );
 }
 
 export default App;
