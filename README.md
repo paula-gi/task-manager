@@ -1,7 +1,8 @@
 # Task Manager
 
 Task manager built with React + Vite + Tailwind.
-🔗 Live Demo (https://github.com/paula-gi/task-manager)
+
+**Live demo:** https://paula-gi.github.io/task-manager/
 
 ## Features
 
@@ -28,5 +29,7 @@ Task manager built with React + Vite + Tailwind.
 ## Run project
 
 ```bash
+git clone https://github.com/paula-gi/task-manager.git
+cd task-manager
 npm install
 npm run dev
