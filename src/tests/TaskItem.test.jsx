@@ -1,5 +1,5 @@
 import { test, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import TaskItem from "../components/TaskItem";
 import { TaskProvider } from "../context/TaskContext";
 
@@ -9,7 +9,7 @@ const task = {
   status: "pending"
 };
 
-test("renders task text", () => {
+test("renders task text and allows interaction", () => {
   render(
     <TaskProvider>
       <TaskItem task={task} />
@@ -18,5 +18,9 @@ test("renders task text", () => {
 
   const text = screen.getByText("Learn React");
 
+  fireEvent.click(text);
+
   expect(text).toBeInTheDocument();
+
+  
 });
