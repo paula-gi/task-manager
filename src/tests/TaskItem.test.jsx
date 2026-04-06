@@ -18,5 +18,5 @@ test("renders task text", () => {
 
   const text = screen.getByText("Learn React");
 
-  expect(text).toBeTruthy();
+  expect(text).toBeInTheDocument();
 });
