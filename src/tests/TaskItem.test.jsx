@@ -1,26 +1,25 @@
-import { test, expect } from "vitest";
+import { test, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import TaskItem from "../components/TaskItem";
-import { TaskProvider } from "../context/TaskContext";
+import * as context from "../context/TaskContext";
 
-const task = {
-  id: 1,
-  text: "Learn React",
-  status: "pending"
-};
+test("calls moveTask when arrow button is clicked", () => {
+  const moveTaskMock = vi.fn();
 
-test("renders task text and allows interaction", () => {
+  vi.spyOn(context, "useTasks").mockReturnValue({
+    moveTask: moveTaskMock,
+    deleteTask: vi.fn()
+  });
+
   render(
-    <TaskProvider>
-      <TaskItem task={task} />
-    </TaskProvider>
+    <TaskItem
+      task={{ id: 1, text: "Learn React", status: "pending" }}
+      next="inprogress"
+    />
   );
 
-  const text = screen.getByText("Learn React");
+  fireEvent.click(screen.getByText("→"));
 
-  fireEvent.click(text);
-
-  expect(text).toBeInTheDocument();
-
-  
+  expect(moveTaskMock).toHaveBeenCalledTimes(1);
+  expect(moveTaskMock).toHaveBeenCalledWith(1, "inprogress");
 });
